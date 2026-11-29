@@ -75,30 +75,47 @@ themeToggle.addEventListener("click", function () {
 
 // CV PREVIEW FUNCTIONALITY
 
+
+// CV PREVIEW FUNCTIONALITY
+
 const cvModal = document.getElementById("cv-preview");
-const cvButton = document.querySelector('a[href="#cv-preview"]');
+const cvButton = document.querySelector('.hero-buttons a[href="#cv-preview"]');
 const closeCv = document.getElementById("close-cv");
 const closeCvFooter = document.getElementById("close-cv-footer");
 
-cvButton.addEventListener("click", function(event) {
-    event.preventDefault();
-    cvModal.style.display = "block";
-    document.body.style.overflow = "hidden";
-});
+if (cvModal && cvButton) {
+    cvButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopPropagation();
 
-function closeCVPreview() {
-    cvModal.style.display = "none";
-    document.body.style.overflow = "auto";
+        cvModal.style.display = "block";
+        document.body.style.overflow = "hidden";
+    });
 }
 
-closeCv.addEventListener("click", closeCVPreview);
-closeCvFooter.addEventListener("click", closeCVPreview);
+function closeCVPreview() {
+    if (!cvModal) return;
 
-cvModal.addEventListener("click", function(event) {
-    if (event.target === cvModal) {
-        closeCVPreview();
-    }
-});
+    cvModal.style.display = "none";
+    document.body.style.overflow = "";
+}
+
+if (closeCv) {
+    closeCv.addEventListener("click", closeCVPreview);
+}
+
+if (closeCvFooter) {
+    closeCvFooter.addEventListener("click", closeCVPreview);
+}
+
+if (cvModal) {
+    cvModal.addEventListener("click", function(event) {
+        if (event.target === cvModal) {
+            closeCVPreview();
+        }
+    });
+}
+
 
 
 
